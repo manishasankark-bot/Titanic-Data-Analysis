@@ -35,4 +35,8 @@ Titanic passenger dataset.
 Understand passenger survival patterns using exploratory data analysis and data visualization.
 
 ## Conclusion
-This project demonstrates basic data analysis and data cleaning techniques using Python libraries.
+This project demonstrates basic data analysis and data cleaning techniques using Python libraries.   
+
+
+## Author
+Manisha S
