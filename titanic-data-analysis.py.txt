@@ -1,0 +1,66 @@
+# Titanic Data Analysis Project
+
+# Import libraries
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load Titanic dataset
+url = "https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv"
+df = pd.read_csv(url)
+
+# Display first 5 rows
+print("First 5 Rows:")
+print(df.head())
+
+# Dataset information
+print("\nDataset Information:")
+print(df.info())
+
+# Check missing values
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+# Basic statistics
+print("\nStatistical Summary:")
+print(df.describe())
+
+# Survival count
+print("\nSurvival Count:")
+print(df["Survived"].value_counts())
+
+# Survival visualization
+sns.countplot(x="Survived", data=df)
+plt.title("Titanic Survival Count")
+plt.xlabel("Survived (0 = No, 1 = Yes)")
+plt.ylabel("Number of Passengers")
+plt.show()
+
+# Gender-wise survival
+sns.countplot(x="Sex", hue="Survived", data=df)
+plt.title("Survival by Gender")
+plt.show()
+
+# Passenger class analysis
+sns.countplot(x="Pclass", hue="Survived", data=df)
+plt.title("Survival by Passenger Class")
+plt.show()
+
+# Age distribution
+plt.figure(figsize=(8, 5))
+sns.histplot(df["Age"].dropna(), bins=20, kde=True)
+plt.title("Age Distribution")
+plt.xlabel("Age")
+plt.show()
+
+# Correlation heatmap
+plt.figure(figsize=(8, 5))
+sns.heatmap(
+    df.select_dtypes(include="number").corr(),
+    annot=True,
+    cmap="coolwarm"
+)
+plt.title("Correlation Heatmap")
+plt.show()
+
+print("\nTitanic Data Analysis Completed Successfully!")
